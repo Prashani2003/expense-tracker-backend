@@ -29,15 +29,15 @@ exports.login = (req, res) => {
         if (result.length === 0)
             return res.status(404).json({ message: "User Not Found " });
 
-        const email = result[0];
+        const user = result[0];
 
-        const isMatch = bcrypt.compareSync(password, email.password);
+        const isMatch = bcrypt.compareSync(password, user.password);
 
         if (!isMatch)
             return res.status(401).json({ message: "Invalid Password " });
         
         const token = jwt.sign(
-            { userId: user.id },
+            { id: user.id },
             process.env.JWT_SECRET,
             { expiresIn: "1d" }
         );
