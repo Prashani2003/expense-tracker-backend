@@ -11,6 +11,9 @@ app.use(express.json());
 
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
+const cors = require("cors");
+app.use(cors());
+
 const authRoutes = require("./routes/authRoutes");
 app.use("/auth", authRoutes);
 
